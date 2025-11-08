@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Random Image & Background - Program 4B</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #e9f0f7;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+    }
+
+    h2 {
+      color: #222;
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .container {
+      width: 350px;
+      height: 350px;
+      border: 3px solid #444;
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      background-color: #f8f8f8;
+      transition: background-color 0.5s ease, transform 0.5s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+    }
+
+    .container img {
+      width: 280px;
+      height: 280px;
+      border-radius: 15px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .btn {
+      padding: 10px 25px;
+      background-color: #222;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background-color: #555;
+      transform: scale(1.05);
+    }
+
+    footer {
+      margin-top: 25px;
+      font-size: 14px;
+      color: #555;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <h2>Program 4B - Interactive Random Image & Color</h2>
+
+  <div class="container" id="imgContainer">
+    <img id="randomImg" src="https://via.placeholder.com/280" alt="Random">
+  </div>
+
+  <button class="btn" onclick="showRandom()">Show Random Image</button>
+
+  <footer>Click the button to display a random image and background!</footer>
+
+  <script>
+    const images = [
+      "https://picsum.photos/id/1011/280/280",
+      "https://picsum.photos/id/1015/280/280",
+      "https://picsum.photos/id/1020/280/280",
+      "https://picsum.photos/id/1035/280/280",
+      "https://picsum.photos/id/1050/280/280"
+    ];
+
+    const colors = ["#FFD700", "#FFB6C1", "#98FB98", "#ADD8E6", "#FFA07A"];
+
+    function showRandom() {
+      const randomImg = images[Math.floor(Math.random() * images.length)];
+      const randomColor = colors[Math.floor(Math.random() * colors.length)];
+
+      const imgEl = document.getElementById("randomImg");
+      const containerEl = document.getElementById("imgContainer");
+
+      // Change image and background color with smooth effect
+      imgEl.src = randomImg;
+      containerEl.style.backgroundColor = randomColor;
+    }
+  </script>
+</body>
+</html>
